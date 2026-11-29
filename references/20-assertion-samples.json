@@ -1,0 +1,1417 @@
+{
+  "title": "20 verified assertion samples extracted from two open papers",
+  "note": "Development fixtures only. The platform supplies its own 3 fixed cases at evaluation time; these samples exist to show the field contract and to regression-test the verifier.",
+  "vocabulary_version": "1.1.0",
+  "papers": {
+    "HUSK-2017": {
+      "title": "Physical activity is independently associated with reduced mortality (HUSK)",
+      "venue": "PLOS ONE",
+      "year": 2017,
+      "doi": "10.1371/journal.pone.0172932"
+    },
+    "RESNET-2016": {
+      "title": "Deep Residual Learning for Image Recognition",
+      "venue": "CVPR 2016",
+      "year": 2016,
+      "arxiv_id": "1512.03385"
+    }
+  },
+  "samples": [
+    {
+      "assertion_id": "HUSK-2017-0001",
+      "paper": "HUSK-2017",
+      "subject": {
+        "name": "physical activity",
+        "type": "exposure",
+        "surface": "PA",
+        "normalized": "physical-activity"
+      },
+      "predicate": {
+        "canonical": "associated_with",
+        "surface": "was associated with",
+        "family": "association",
+        "direction": "negative",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "all-cause mortality",
+        "type": "outcome",
+        "surface": "all-cause mortality",
+        "normalized": "all-cause-mortality"
+      },
+      "qualifiers": {
+        "population": "older age group",
+        "condition": "crude models",
+        "effect_size": {
+          "measure": "HR",
+          "value": 0.75,
+          "ci_low": 0.67,
+          "ci_high": 0.84,
+          "raw_text": "HR 0.75 (95% CI 0.67-0.84)"
+        }
+      },
+      "evidence": {
+        "page": 1,
+        "bbox": [
+          200.01,
+          589.38,
+          551.81,
+          612.88
+        ],
+        "quote": "PA was associated with lower all-cause mortality in both older (HR 0.75 (95% CI 0.67-0.84)) and younger individuals (HR 0.82 (95% CI 0.72-0.92))",
+        "role": "direct_support",
+        "mode": "distributed",
+        "minimal": true,
+        "supports": [
+          {
+            "kind": "qualifier_span",
+            "quote": "older (HR 0.75 (95% CI 0.67-0.84))",
+            "page": 1,
+            "bbox": [
+              200.01,
+              589.38,
+              551.81,
+              612.88
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "sentence_id": "P01-B010-S01",
+        "split_of": "P01-B010-S01",
+        "split_index": 1,
+        "n_splits": 2,
+        "split_rule": "parallel_list"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": [
+        "MULTI_PREDICATE"
+      ]
+    },
+    {
+      "assertion_id": "HUSK-2017-0002",
+      "paper": "HUSK-2017",
+      "subject": {
+        "name": "physical activity",
+        "type": "exposure",
+        "surface": "PA",
+        "normalized": "physical-activity"
+      },
+      "predicate": {
+        "canonical": "associated_with",
+        "surface": "was associated with",
+        "family": "association",
+        "direction": "negative",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "all-cause mortality",
+        "type": "outcome",
+        "surface": "all-cause mortality",
+        "normalized": "all-cause-mortality"
+      },
+      "qualifiers": {
+        "population": "younger age group",
+        "condition": "crude models",
+        "effect_size": {
+          "measure": "HR",
+          "value": 0.82,
+          "ci_low": 0.72,
+          "ci_high": 0.92,
+          "raw_text": "HR 0.82 (95% CI 0.72-0.92)"
+        }
+      },
+      "evidence": {
+        "page": 1,
+        "bbox": [
+          200.01,
+          589.38,
+          551.81,
+          612.88
+        ],
+        "quote": "PA was associated with lower all-cause mortality in both older (HR 0.75 (95% CI 0.67-0.84)) and younger individuals (HR 0.82 (95% CI 0.72-0.92))",
+        "role": "direct_support",
+        "mode": "distributed",
+        "minimal": true,
+        "supports": [
+          {
+            "kind": "qualifier_span",
+            "quote": "younger individuals (HR 0.82 (95% CI 0.72-0.92))",
+            "page": 1,
+            "bbox": [
+              244.35,
+              603.38,
+              448.85,
+              612.88
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "sentence_id": "P01-B010-S01",
+        "split_of": "P01-B010-S01",
+        "split_index": 2,
+        "n_splits": 2,
+        "split_rule": "parallel_list"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": [
+        "MULTI_PREDICATE"
+      ]
+    },
+    {
+      "assertion_id": "HUSK-2017-0003",
+      "paper": "HUSK-2017",
+      "subject": {
+        "name": "physical activity",
+        "type": "exposure",
+        "surface": "physical activity",
+        "normalized": "physical-activity"
+      },
+      "predicate": {
+        "canonical": "protects_against",
+        "surface": "protective effect",
+        "family": "association",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "all-cause mortality",
+        "type": "outcome",
+        "surface": "mortality",
+        "normalized": "all-cause-mortality"
+      },
+      "qualifiers": {
+        "adjustment": [
+          "smoking"
+        ]
+      },
+      "evidence": {
+        "page": 14,
+        "bbox": [
+          200.01,
+          102.61,
+          571.74,
+          125.59
+        ],
+        "quote": "the protective effect of physical activity is valid also after taking smoking into account",
+        "role": "indirect_inference",
+        "mode": "distributed",
+        "minimal": true,
+        "supports": [
+          {
+            "kind": "premise_span",
+            "quote": "PA was associated with lower all-cause mortality in both older (HR 0.75 (95% CI 0.67-0.84)) and younger individuals (HR 0.82 (95% CI 0.72-0.92))",
+            "page": 1,
+            "bbox": [
+              200.01,
+              589.38,
+              551.81,
+              612.88
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "sentence_id": "P14-B000-S03",
+        "split_of": "P14-B000-S03",
+        "split_index": 1,
+        "n_splits": 2,
+        "split_rule": "parallel_list"
+      },
+      "status": "partially_supported",
+      "confidence": 0.8,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "PREMISE_VERIFIED",
+        "ATOMICITY"
+      ],
+      "issues": [
+        "INDIRECT_INFERENCE"
+      ]
+    },
+    {
+      "assertion_id": "HUSK-2017-0004",
+      "paper": "HUSK-2017",
+      "subject": {
+        "name": "physical activity",
+        "type": "exposure",
+        "surface": "physical activity",
+        "normalized": "physical-activity"
+      },
+      "predicate": {
+        "canonical": "improves",
+        "surface": "is beneficial",
+        "family": "causal",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "health outcomes in older individuals",
+        "type": "outcome",
+        "surface": "older individuals",
+        "normalized": "health-outcomes-in-older-individuals"
+      },
+      "qualifiers": {
+        "population": "older individuals"
+      },
+      "evidence": {
+        "page": 14,
+        "bbox": [
+          200.01,
+          128.57,
+          429.47,
+          138.57
+        ],
+        "quote": "physical activity is beneficial also among older individuals",
+        "role": "indirect_inference",
+        "mode": "distributed",
+        "minimal": true,
+        "supports": [
+          {
+            "kind": "premise_span",
+            "quote": "as well as all-cause mortality in the older age group (HR 0.74, 95%CI 0.66-0.83)",
+            "page": 1,
+            "bbox": [
+              200.01,
+              687.4,
+              565.73,
+              710.9
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "sentence_id": "P14-B000-S03",
+        "split_of": "P14-B000-S03",
+        "split_index": 2,
+        "n_splits": 2,
+        "split_rule": "parallel_list"
+      },
+      "status": "partially_supported",
+      "confidence": 0.8,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "PREMISE_VERIFIED",
+        "ATOMICITY"
+      ],
+      "issues": [
+        "AMBIGUOUS_QUOTE",
+        "INDIRECT_INFERENCE"
+      ]
+    },
+    {
+      "assertion_id": "HUSK-2017-0005",
+      "paper": "HUSK-2017",
+      "subject": {
+        "name": "physical activity",
+        "type": "exposure",
+        "surface": "physical activity",
+        "normalized": "physical-activity"
+      },
+      "predicate": {
+        "canonical": "associated_with",
+        "surface": "was associated with",
+        "family": "association",
+        "direction": "negative",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "all-cause, respiratory and cardiovascular mortality",
+        "type": "outcome",
+        "surface": "mortality",
+        "normalized": "all-cause-respiratory-and-cardiovascular-mortality"
+      },
+      "qualifiers": {},
+      "evidence": {
+        "page": 2,
+        "bbox": [
+          200.01,
+          95.01,
+          545.8,
+          118.52
+        ],
+        "quote": "low intensity, longer duration and high intensity physical activity was associated with reduced all-cause, respiratory and cardiovascular mortality",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": true,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P02-B001-S01",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": [
+        "POSSIBLE_UNSPLIT_CLAUSE",
+        "MULTI_PREDICATE"
+      ]
+    },
+    {
+      "assertion_id": "HUSK-2017-0006",
+      "paper": "HUSK-2017",
+      "subject": {
+        "name": "being physically active",
+        "type": "exposure",
+        "surface": "being physically active",
+        "normalized": "being-physically-active"
+      },
+      "predicate": {
+        "canonical": "protects_against",
+        "surface": "had a protective effect",
+        "family": "association",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "total mortality",
+        "type": "outcome",
+        "surface": "total mortality",
+        "normalized": "total-mortality"
+      },
+      "qualifiers": {
+        "population": "older and younger age groups",
+        "condition": "crude models"
+      },
+      "evidence": {
+        "page": 7,
+        "bbox": [
+          200.01,
+          604.96,
+          573.16,
+          627.95
+        ],
+        "quote": "being physically active had a protective effect on total mortality for both the older and the younger age groups in crude models",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": true,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P07-B001-S01",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "HUSK-2017-0007",
+      "paper": "HUSK-2017",
+      "subject": {
+        "name": "physical activity",
+        "type": "exposure",
+        "surface": "physical activity",
+        "normalized": "physical-activity"
+      },
+      "predicate": {
+        "canonical": "protects_against",
+        "surface": "protective effect",
+        "family": "association",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "cardiovascular mortality",
+        "type": "outcome",
+        "surface": "cardiovascular",
+        "normalized": "cardiovascular-mortality"
+      },
+      "qualifiers": {
+        "condition": "fully adjusted",
+        "effect_size": {
+          "measure": "HR",
+          "value": 0.78,
+          "ci_low": 0.66,
+          "ci_high": 0.92,
+          "raw_text": "HR = 0.78 (95% CI: 0.66-0.92)"
+        }
+      },
+      "evidence": {
+        "page": 8,
+        "bbox": [
+          200.01,
+          519.02,
+          565.39,
+          554.98
+        ],
+        "quote": "when examining the effect of physical activity on the specific causes of death, a protective effect was observed for cardiovascular (HR = 0.78 (95% CI: 0.66-0.92)) and respiratory (HR = 0.45 (95% CI: 0.32-0.63)) mortality (fully adjusted)",
+        "role": "direct_support",
+        "mode": "distributed",
+        "minimal": false,
+        "supports": [
+          {
+            "kind": "qualifier_span",
+            "quote": "cardiovascular (HR = 0.78 (95% CI: 0.66-0.92))",
+            "page": 8,
+            "bbox": [
+              200.01,
+              532.0,
+              565.39,
+              554.98
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "sentence_id": "P08-B002-S02",
+        "split_of": "P08-B002-S02",
+        "split_index": 1,
+        "n_splits": 2,
+        "split_rule": "parallel_list"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "HUSK-2017-0008",
+      "paper": "HUSK-2017",
+      "subject": {
+        "name": "physical activity",
+        "type": "exposure",
+        "surface": "physical activity",
+        "normalized": "physical-activity"
+      },
+      "predicate": {
+        "canonical": "protects_against",
+        "surface": "protective effect",
+        "family": "association",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "respiratory mortality",
+        "type": "outcome",
+        "surface": "respiratory",
+        "normalized": "respiratory-mortality"
+      },
+      "qualifiers": {
+        "condition": "fully adjusted",
+        "effect_size": {
+          "measure": "HR",
+          "value": 0.45,
+          "ci_low": 0.32,
+          "ci_high": 0.63,
+          "raw_text": "HR = 0.45 (95% CI: 0.32-0.63)"
+        }
+      },
+      "evidence": {
+        "page": 8,
+        "bbox": [
+          200.01,
+          519.02,
+          565.39,
+          554.98
+        ],
+        "quote": "when examining the effect of physical activity on the specific causes of death, a protective effect was observed for cardiovascular (HR = 0.78 (95% CI: 0.66-0.92)) and respiratory (HR = 0.45 (95% CI: 0.32-0.63)) mortality (fully adjusted)",
+        "role": "direct_support",
+        "mode": "distributed",
+        "minimal": false,
+        "supports": [
+          {
+            "kind": "qualifier_span",
+            "quote": "respiratory (HR = 0.45 (95% CI: 0.32-0.63))",
+            "page": 8,
+            "bbox": [
+              264.53,
+              544.98,
+              438.88,
+              554.98
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "sentence_id": "P08-B002-S02",
+        "split_of": "P08-B002-S02",
+        "split_index": 2,
+        "n_splits": 2,
+        "split_rule": "parallel_list"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "HUSK-2017-0009",
+      "paper": "HUSK-2017",
+      "subject": {
+        "name": "smoking, marital status, education, somatic diagnoses and mental health",
+        "type": "variable",
+        "surface": "smoking, marital status, education, somatic diagnoses and mental health",
+        "normalized": "smoking-marital-status-education-somatic-diagnoses-and-mental-health"
+      },
+      "predicate": {
+        "canonical": "accounts_for",
+        "surface": "accounted for some of",
+        "family": "association",
+        "direction": "unspecified",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "the association between physical activity and mortality",
+        "type": "association",
+        "surface": "some of these associations",
+        "normalized": "the-association-between-physical-activity-and-mortality"
+      },
+      "qualifiers": {},
+      "evidence": {
+        "page": 14,
+        "bbox": [
+          200.01,
+          76.59,
+          572.34,
+          99.62
+        ],
+        "quote": "smoking, marital status, education, somatic diagnoses and mental health seemed to account for some of these associations",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": true,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P14-B000-S02",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": [
+        "POSSIBLE_UNSPLIT_CLAUSE"
+      ]
+    },
+    {
+      "assertion_id": "HUSK-2017-0010",
+      "paper": "HUSK-2017",
+      "subject": {
+        "name": "socioeconomic status, physical activity, other health behaviors and mental and somatic health",
+        "type": "variable",
+        "surface": "socioeconomic status, physical activity, other health behaviors and mental and somatic health",
+        "normalized": "socioeconomic-status-physical-activity-other-health-behaviors-and-mental-and-somatic-health"
+      },
+      "predicate": {
+        "canonical": "associated_with",
+        "surface": "are associated with",
+        "family": "association",
+        "direction": "unspecified",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "mortality",
+        "type": "outcome",
+        "surface": "mortality",
+        "normalized": "mortality"
+      },
+      "qualifiers": {},
+      "evidence": {
+        "page": 2,
+        "bbox": [
+          200.01,
+          610.01,
+          557.5,
+          632.99
+        ],
+        "quote": "socioeconomic status, physical activity, other health behaviors and mental and somatic health are associated with mortality",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": true,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P02-B006-S01",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "RESNET-2016-0001",
+      "paper": "RESNET-2016",
+      "subject": {
+        "name": "residual networks",
+        "type": "model",
+        "surface": "residual networks",
+        "normalized": "residual-networks"
+      },
+      "predicate": {
+        "canonical": "improves",
+        "surface": "are easier to optimize",
+        "family": "causal",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "optimization ease",
+        "type": "metric",
+        "surface": "easier to optimize",
+        "normalized": "optimization-ease"
+      },
+      "qualifiers": {},
+      "evidence": {
+        "page": 1,
+        "bbox": [
+          50.11,
+          317.78,
+          286.37,
+          339.69
+        ],
+        "quote": "these residual networks are easier to optimize",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": true,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P01-B003-S04",
+        "split_of": "P01-B003-S04",
+        "split_index": 1,
+        "n_splits": 2,
+        "split_rule": "coordinated_clause"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "RESNET-2016-0002",
+      "paper": "RESNET-2016",
+      "subject": {
+        "name": "residual networks",
+        "type": "model",
+        "surface": "residual networks",
+        "normalized": "residual-networks"
+      },
+      "predicate": {
+        "canonical": "improves",
+        "surface": "can gain accuracy",
+        "family": "causal",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "accuracy",
+        "type": "metric",
+        "surface": "accuracy",
+        "normalized": "accuracy"
+      },
+      "qualifiers": {
+        "condition": "considerably increased depth"
+      },
+      "evidence": {
+        "page": 1,
+        "bbox": [
+          50.11,
+          329.73,
+          286.37,
+          351.65
+        ],
+        "quote": "can gain accuracy from considerably increased depth",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": true,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P01-B003-S04",
+        "split_of": "P01-B003-S04",
+        "split_index": 2,
+        "n_splits": 2,
+        "split_rule": "coordinated_clause"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": [
+        "ELLIPTICAL_SUBJECT",
+        "MULTI_PREDICATE"
+      ]
+    },
+    {
+      "assertion_id": "RESNET-2016-0003",
+      "paper": "RESNET-2016",
+      "subject": {
+        "name": "ensemble of residual nets",
+        "type": "model",
+        "surface": "ensemble of these residual nets",
+        "normalized": "ensemble-of-residual-nets"
+      },
+      "predicate": {
+        "canonical": "achieves",
+        "surface": "achieves",
+        "family": "methodological",
+        "direction": "positive",
+        "claim_strength": "descriptive"
+      },
+      "object": {
+        "name": "ImageNet test error",
+        "type": "metric",
+        "surface": "error",
+        "normalized": "imagenet-test-error"
+      },
+      "qualifiers": {
+        "effect_size": {
+          "measure": "error",
+          "value": 3.57,
+          "unit": "%",
+          "raw_text": "3.57% error"
+        },
+        "dataset": "ImageNet test set"
+      },
+      "evidence": {
+        "page": 1,
+        "bbox": [
+          50.11,
+          377.55,
+          286.37,
+          399.65
+        ],
+        "quote": "An ensemble of these residual nets achieves 3.57% error on the ImageNet test set",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": true,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P01-B003-S06",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "RESNET-2016-0004",
+      "paper": "RESNET-2016",
+      "subject": {
+        "name": "extremely deep representations",
+        "type": "model",
+        "surface": "extremely deep representations",
+        "normalized": "extremely-deep-representations"
+      },
+      "predicate": {
+        "canonical": "causes",
+        "surface": "solely due to",
+        "family": "causal",
+        "direction": "positive",
+        "claim_strength": "causal"
+      },
+      "object": {
+        "name": "28% relative improvement on COCO object detection",
+        "type": "metric",
+        "surface": "28% relative improvement",
+        "normalized": "28-relative-improvement-on-coco-object-detection"
+      },
+      "qualifiers": {
+        "dataset": "COCO object detection dataset"
+      },
+      "evidence": {
+        "page": 1,
+        "bbox": [
+          50.11,
+          437.76,
+          283.05,
+          471.63
+        ],
+        "quote": "Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": false,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P01-B004-S02",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "RESNET-2016-0005",
+      "paper": "RESNET-2016",
+      "subject": {
+        "name": "deeper neural networks",
+        "type": "model",
+        "surface": "deeper neural networks",
+        "normalized": "deeper-neural-networks"
+      },
+      "predicate": {
+        "canonical": "degrades",
+        "surface": "more difficult to train",
+        "family": "causal",
+        "direction": "negative",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "trainability",
+        "type": "metric",
+        "surface": "more difficult to train",
+        "normalized": "trainability"
+      },
+      "qualifiers": {},
+      "evidence": {
+        "page": 1,
+        "bbox": [
+          62.07,
+          246.05,
+          266.56,
+          256.01
+        ],
+        "quote": "Deeper neural networks are more difficult to train",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": true,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P01-B003-S01",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "RESNET-2016-0006",
+      "paper": "RESNET-2016",
+      "subject": {
+        "name": "residual learning framework",
+        "type": "method",
+        "surface": "residual learning framework",
+        "normalized": "residual-learning-framework"
+      },
+      "predicate": {
+        "canonical": "improves",
+        "surface": "ease the training",
+        "family": "causal",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "training ease",
+        "type": "metric",
+        "surface": "ease the training",
+        "normalized": "training-ease"
+      },
+      "qualifiers": {},
+      "evidence": {
+        "page": 1,
+        "bbox": [
+          50.11,
+          246.05,
+          286.37,
+          291.87
+        ],
+        "quote": "We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": false,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P01-B003-S02",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "RESNET-2016-0007",
+      "paper": "RESNET-2016",
+      "subject": {
+        "name": "residual nets",
+        "type": "model",
+        "surface": "residual nets",
+        "normalized": "residual-nets"
+      },
+      "predicate": {
+        "canonical": "evaluates_on",
+        "surface": "evaluate",
+        "family": "methodological",
+        "direction": "unspecified",
+        "claim_strength": "methodological"
+      },
+      "object": {
+        "name": "ImageNet dataset",
+        "type": "dataset",
+        "surface": "ImageNet dataset",
+        "normalized": "imagenet-dataset"
+      },
+      "qualifiers": {},
+      "evidence": {
+        "page": 1,
+        "bbox": [
+          50.11,
+          341.69,
+          286.37,
+          387.52
+        ],
+        "quote": "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers-8× deeper than VGG nets [41] but still having lower complexity",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": false,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P01-B003-S05",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "RESNET-2016-0008",
+      "paper": "RESNET-2016",
+      "subject": {
+        "name": "ensemble of residual nets",
+        "type": "model",
+        "surface": "This result",
+        "normalized": "ensemble-of-residual-nets"
+      },
+      "predicate": {
+        "canonical": "achieves",
+        "surface": "won the 1st place",
+        "family": "methodological",
+        "direction": "positive",
+        "claim_strength": "descriptive"
+      },
+      "object": {
+        "name": "1st place on the ILSVRC 2015 classification task",
+        "type": "value",
+        "surface": "1st place on the ILSVRC 2015 classification task",
+        "normalized": "1st-place-on-the-ilsvrc-2015-classification-task"
+      },
+      "qualifiers": {},
+      "evidence": {
+        "page": 1,
+        "bbox": [
+          50.11,
+          389.51,
+          286.36,
+          411.43
+        ],
+        "quote": "This result won the 1st place on the ILSVRC 2015 classification task",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": true,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P01-B003-S07",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "RESNET-2016-0009",
+      "paper": "RESNET-2016",
+      "subject": {
+        "name": "this study",
+        "type": "study",
+        "surface": "We",
+        "normalized": "this-study"
+      },
+      "predicate": {
+        "canonical": "reports",
+        "surface": "present",
+        "family": "methodological",
+        "direction": "unspecified",
+        "claim_strength": "methodological"
+      },
+      "object": {
+        "name": "analysis on CIFAR-10 with 100 and 1000 layers",
+        "type": "finding",
+        "surface": "analysis on CIFAR-10",
+        "normalized": "analysis-on-cifar-10-with-100-and-1000-layers"
+      },
+      "qualifiers": {},
+      "evidence": {
+        "page": 1,
+        "bbox": [
+          50.11,
+          401.46,
+          286.37,
+          423.38
+        ],
+        "quote": "We also present analysis on CIFAR-10 with 100 and 1000 layers",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": false,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P01-B003-S08",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": []
+    },
+    {
+      "assertion_id": "RESNET-2016-0010",
+      "paper": "RESNET-2016",
+      "subject": {
+        "name": "non-bottleneck ResNets",
+        "type": "model",
+        "surface": "non-bottleneck ResNets",
+        "normalized": "non-bottleneck-resnets"
+      },
+      "predicate": {
+        "canonical": "improves",
+        "surface": "gain accuracy",
+        "family": "causal",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {
+        "name": "accuracy",
+        "type": "metric",
+        "surface": "accuracy",
+        "normalized": "accuracy"
+      },
+      "qualifiers": {
+        "condition": "increased depth",
+        "dataset": "CIFAR-10"
+      },
+      "evidence": {
+        "page": 6,
+        "bbox": [
+          308.86,
+          666.96,
+          545.11,
+          684.53
+        ],
+        "quote": "non-bottleneck ResNets (e.g., Fig. 5 left) also gain accuracy from increased depth",
+        "role": "direct_support",
+        "mode": "contiguous",
+        "minimal": true,
+        "supports": []
+      },
+      "provenance": {
+        "sentence_id": "P06-B035-S01",
+        "split_of": null,
+        "split_index": 1,
+        "n_splits": 1,
+        "split_rule": "independent_sentence"
+      },
+      "status": "verified",
+      "confidence": 0.9,
+      "checks_passed": [
+        "QUOTE_FOUND",
+        "PAGE_MATCH",
+        "BBOX_DERIVED",
+        "SENTENCE_RESOLVED",
+        "QUOTE_IN_SINGLE_SENTENCE",
+        "PREDICATE_IN_VOCAB",
+        "PREDICATE_CUE_FOUND",
+        "SUBJECT_TYPE_MATCH",
+        "OBJECT_TYPE_MATCH",
+        "NEGATION_CONSISTENT",
+        "SUBJECT_GROUNDED",
+        "ATOMICITY"
+      ],
+      "issues": [
+        "POSSIBLE_UNSPLIT_CLAUSE",
+        "MULTI_PREDICATE"
+      ]
+    }
+  ]
+}

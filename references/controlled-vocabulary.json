@@ -1,0 +1,1421 @@
+{
+  "cv_version": "1.1.0",
+  "title": "Nanopublication assertion predicate vocabulary (controlled)",
+  "policy": {
+    "canonical_only": "The model MUST emit predicate.canonical from entries[].id. Free text goes in predicate.surface. Anything else is downgraded to unresolved with reason PREDICATE_NOT_IN_VOCAB.",
+    "aliases": "predicate.surface may use any string; the verifier maps it through entries[].surface_aliases to a canonical id when the surface is unambiguous. Ambiguous surfaces are not auto-mapped.",
+    "grounding": "Every predicate.cue_patterns entry is matched (case-insensitive regex) against the evidence quote. If none match, the assertion is downgraded (predicate_not_supported_by_quote) unless evidence.role=indirect_inference and the inference_note names the cue.",
+    "direction": "Direction of the relation is stored in the assertion, not encoded in the predicate id: direction in {positive, negative, none, unspecified}.",
+    "claim_strength": "claim_strength in {causal, associational, descriptive, methodological, normative}. Causal requires an explicit causal cue in the quote; otherwise the verifier rewrites claim_strength to associational and records CAUSAL_OVERREACH."
+  },
+  "entity_types": [
+    "population",
+    "exposure",
+    "intervention",
+    "outcome",
+    "disease",
+    "biological_process",
+    "chemical",
+    "material",
+    "model",
+    "method",
+    "dataset",
+    "metric",
+    "task",
+    "author",
+    "institution",
+    "publication",
+    "location",
+    "time_period",
+    "condition",
+    "value"
+  ],
+  "entries": [
+    {
+      "id": "causes",
+      "label_en": "causes",
+      "label_zh": "导致",
+      "family": "causal",
+      "subject_types": [
+        "exposure",
+        "intervention",
+        "condition",
+        "biological_process",
+        "model",
+        "method",
+        "dataset"
+      ],
+      "object_types": [
+        "outcome",
+        "disease",
+        "biological_process",
+        "value",
+        "metric"
+      ],
+      "surface_aliases": [
+        "cause",
+        "causes",
+        "caused by",
+        "give rise to",
+        "bring about"
+      ],
+      "cue_patterns": [
+        "\\bcaus(e|es|ed|al)\\b",
+        "\\bdue to\\b",
+        "\\bbecause of\\b",
+        "\\bresult(s|ed)? from\\b",
+        "\\battributable to\\b"
+      ],
+      "notes": "Use only for explicit causal language. Observational 'associated with' must not be upgraded to causes."
+    },
+    {
+      "id": "increases",
+      "label_en": "increases",
+      "label_zh": "增加",
+      "family": "causal",
+      "subject_types": [
+        "exposure",
+        "intervention",
+        "condition",
+        "model",
+        "method"
+      ],
+      "object_types": [
+        "outcome",
+        "metric",
+        "value"
+      ],
+      "surface_aliases": [
+        "increase",
+        "increases",
+        "raise",
+        "raises",
+        "enhance",
+        "enhances",
+        "higher"
+      ],
+      "cue_patterns": [
+        "\\bincreas(e|es|ed|ing)\\b",
+        "\\brais(e|es|ed|ing)\\b",
+        "\\benhanc(e|es|ed|ing)\\b",
+        "\\bhigher\\b"
+      ]
+    },
+    {
+      "id": "decreases",
+      "label_en": "decreases",
+      "label_zh": "降低",
+      "family": "causal",
+      "subject_types": [
+        "exposure",
+        "intervention",
+        "condition",
+        "model",
+        "method"
+      ],
+      "object_types": [
+        "outcome",
+        "metric",
+        "value"
+      ],
+      "surface_aliases": [
+        "decrease",
+        "decreases",
+        "reduce",
+        "reduces",
+        "lower",
+        "lowers",
+        "diminish",
+        "attenuate"
+      ],
+      "cue_patterns": [
+        "\\bdecreas(e|es|ed|ing)\\b",
+        "\\breduc(e|es|ed|ing)\\b",
+        "\\blower(s|ed|ing)?\\b",
+        "\\bdeclin(e|es|ed)\\b"
+      ]
+    },
+    {
+      "id": "reduces_risk_of",
+      "label_en": "reduces risk of",
+      "label_zh": "降低…风险",
+      "family": "association",
+      "subject_types": [
+        "exposure",
+        "intervention"
+      ],
+      "object_types": [
+        "outcome",
+        "disease"
+      ],
+      "surface_aliases": [
+        "protective against",
+        "protection against",
+        "lower risk of",
+        "reduced risk of",
+        "decreased risk of"
+      ],
+      "cue_patterns": [
+        "(lower|reduc\\w*|decreas\\w*|protect\\w*)[^.]{0,60}\\brisk\\b",
+        "\\brisk\\b[^.]{0,40}(lower|reduc\\w*|decreas\\w*)"
+      ],
+      "notes": "Observational effect estimate wording. Pair with qualifiers.adjustment and effect_size when reported; do not upgrade to causes."
+    },
+    {
+      "id": "increases_risk_of",
+      "label_en": "increases risk of",
+      "label_zh": "增加…风险",
+      "family": "association",
+      "subject_types": [
+        "exposure",
+        "intervention",
+        "condition"
+      ],
+      "object_types": [
+        "outcome",
+        "disease"
+      ],
+      "surface_aliases": [
+        "higher risk of",
+        "increased risk of",
+        "elevated risk of"
+      ],
+      "cue_patterns": [
+        "(higher|increas\\w*|elevat\\w*)[^.]{0,60}\\brisk\\b",
+        "\\brisk\\b[^.]{0,40}(higher|increas\\w*|elevat\\w*)"
+      ]
+    },
+    {
+      "id": "prevents",
+      "label_en": "prevents",
+      "label_zh": "预防",
+      "family": "causal",
+      "subject_types": [
+        "intervention",
+        "exposure"
+      ],
+      "object_types": [
+        "outcome",
+        "disease"
+      ],
+      "surface_aliases": [
+        "prevent",
+        "prevents",
+        "prevented",
+        "avert"
+      ],
+      "cue_patterns": [
+        "\\bprevent(s|ed|ing|ion)?\\b",
+        "\\bavert(s|ed|ing)?\\b"
+      ]
+    },
+    {
+      "id": "leads_to",
+      "label_en": "leads to",
+      "label_zh": "导致/造成",
+      "family": "causal",
+      "subject_types": [
+        "exposure",
+        "intervention",
+        "condition",
+        "method",
+        "model",
+        "dataset"
+      ],
+      "object_types": [
+        "outcome",
+        "metric",
+        "value",
+        "state"
+      ],
+      "surface_aliases": [
+        "lead to",
+        "leads to",
+        "resulted in",
+        "results in",
+        "result in",
+        "gave rise to"
+      ],
+      "cue_patterns": [
+        "\\blead(s|ing)? to\\b",
+        "\\bresult(s|ed|ing)? in\\b",
+        "\\bconsequently\\b"
+      ]
+    },
+    {
+      "id": "improves",
+      "label_en": "improves",
+      "label_zh": "改善/提升",
+      "family": "causal",
+      "direction": "positive",
+      "subject_types": [
+        "method",
+        "intervention",
+        "model",
+        "condition",
+        "exposure"
+      ],
+      "object_types": [
+        "metric",
+        "outcome",
+        "value",
+        "task"
+      ],
+      "surface_aliases": [
+        "improve",
+        "improves",
+        "improved",
+        "better",
+        "easier",
+        "beneficial",
+        "benefit",
+        "gains accuracy",
+        "boost"
+      ],
+      "cue_patterns": [
+        "\\bimprov(e|es|ed|ement)\\b",
+        "\\bbenefi(t|cial|ts)\\b",
+        "\\bbetter\\b",
+        "\\beasier\\b",
+        "\\bgain(s|ed)? (accuracy|performance|improvement)\\b",
+        "\\bboost(s|ed)?\\b",
+        "\\beas(e|es|ed)\\b"
+      ]
+    },
+    {
+      "id": "degrades",
+      "label_en": "degrades",
+      "label_zh": "削弱/恶化",
+      "family": "causal",
+      "direction": "negative",
+      "subject_types": [
+        "method",
+        "intervention",
+        "model",
+        "condition"
+      ],
+      "object_types": [
+        "metric",
+        "outcome",
+        "value"
+      ],
+      "surface_aliases": [
+        "degrade",
+        "degrades",
+        "worse",
+        "hurt",
+        "impair"
+      ],
+      "cue_patterns": [
+        "\\bdegrad(e|es|ed|ing)\\b",
+        "\\bworse\\b",
+        "\\bimpair(s|ed|ing)?\\b",
+        "\\bdegrades\\b",
+        "\\bdifficult to train\\b",
+        "\\bmore difficult\\b"
+      ]
+    },
+    {
+      "id": "no_effect_on",
+      "label_en": "has no effect on",
+      "label_zh": "对…无影响",
+      "family": "causal",
+      "subject_types": [
+        "intervention",
+        "exposure",
+        "method"
+      ],
+      "object_types": [
+        "outcome",
+        "metric",
+        "value"
+      ],
+      "surface_aliases": [
+        "no effect on",
+        "did not affect",
+        "does not affect",
+        "no significant effect"
+      ],
+      "cue_patterns": [
+        "\\bno (significant )?effect\\b",
+        "\\bdid not (significantly )?affect\\b",
+        "\\bnot significantly chang(e|ed)\\b"
+      ]
+    },
+    {
+      "id": "mediates",
+      "label_en": "mediates",
+      "label_zh": "中介",
+      "family": "causal",
+      "subject_types": [
+        "variable",
+        "biological_process"
+      ],
+      "object_types": [
+        "association",
+        "outcome"
+      ],
+      "surface_aliases": [
+        "mediate",
+        "mediates",
+        "mediated by"
+      ],
+      "cue_patterns": [
+        "\\bmediat(e|es|ed|ing|ion)\\b"
+      ]
+    },
+    {
+      "id": "moderates",
+      "label_en": "moderates",
+      "label_zh": "调节/修饰",
+      "family": "causal",
+      "subject_types": [
+        "variable",
+        "population",
+        "condition"
+      ],
+      "object_types": [
+        "association",
+        "outcome"
+      ],
+      "surface_aliases": [
+        "moderate",
+        "moderates",
+        "moderated by",
+        "interaction"
+      ],
+      "cue_patterns": [
+        "\\bmoderat(e|es|ed|ing|ion)\\b",
+        "\\binteract(s|ed|ion)? with\\b"
+      ]
+    },
+    {
+      "id": "accounts_for",
+      "label_en": "accounts for",
+      "label_zh": "解释了/占了",
+      "family": "association",
+      "subject_types": [
+        "variable",
+        "exposure"
+      ],
+      "object_types": [
+        "association",
+        "variance",
+        "outcome"
+      ],
+      "surface_aliases": [
+        "accounted for",
+        "accounts for",
+        "explained by",
+        "confounded by"
+      ],
+      "cue_patterns": [
+        "\\baccount(s|ed)? for\\b",
+        "\\bexplain(s|ed)?\\b",
+        "\\bconfound(s|ed|ing)?\\b"
+      ]
+    },
+    {
+      "id": "associated_with",
+      "label_en": "is associated with",
+      "label_zh": "与…相关",
+      "family": "association",
+      "subject_types": [
+        "exposure",
+        "intervention",
+        "variable",
+        "population"
+      ],
+      "object_types": [
+        "outcome",
+        "disease",
+        "metric",
+        "value",
+        "state"
+      ],
+      "surface_aliases": [
+        "associated with",
+        "association between",
+        "related to",
+        "linked to"
+      ],
+      "cue_patterns": [
+        "\\bassociat(e|es|ed|ion)\\b",
+        "\\brelat(ed|es|ionship)\\b",
+        "\\blink(s|ed)? to\\b"
+      ],
+      "notes": "Direction (positive/negative/none) must be filled separately; do not encode it in the predicate."
+    },
+    {
+      "id": "correlates_with",
+      "label_en": "correlates with",
+      "label_zh": "与…呈相关",
+      "family": "association",
+      "subject_types": [
+        "variable",
+        "exposure",
+        "metric"
+      ],
+      "object_types": [
+        "variable",
+        "outcome",
+        "metric"
+      ],
+      "surface_aliases": [
+        "correlate",
+        "correlates",
+        "correlated",
+        "correlation"
+      ],
+      "cue_patterns": [
+        "\\bcorrelat(e|es|ed|ion)\\b"
+      ]
+    },
+    {
+      "id": "predicts",
+      "label_en": "predicts",
+      "label_zh": "预测",
+      "family": "association",
+      "subject_types": [
+        "variable",
+        "exposure",
+        "model"
+      ],
+      "object_types": [
+        "outcome",
+        "value",
+        "metric"
+      ],
+      "surface_aliases": [
+        "predict",
+        "predicts",
+        "predicted",
+        "predictive of"
+      ],
+      "cue_patterns": [
+        "\\bpredict(s|ed|ive|ion)?\\b"
+      ]
+    },
+    {
+      "id": "not_associated_with",
+      "label_en": "is not associated with",
+      "label_zh": "与…不相关",
+      "family": "association",
+      "subject_types": [
+        "exposure",
+        "intervention",
+        "variable"
+      ],
+      "object_types": [
+        "outcome",
+        "disease",
+        "metric"
+      ],
+      "surface_aliases": [
+        "not associated with",
+        "no association with",
+        "not related to",
+        "not linked to"
+      ],
+      "cue_patterns": [
+        "\\b(not|no) (significantly )?associat\\w*\\b",
+        "\\b(not|no) (significantly )?relat\\w*\\b"
+      ]
+    },
+    {
+      "id": "protects_against",
+      "label_en": "protects against",
+      "label_zh": "对…有保护作用",
+      "family": "association",
+      "direction": "positive",
+      "subject_types": [
+        "exposure",
+        "intervention"
+      ],
+      "object_types": [
+        "outcome",
+        "disease"
+      ],
+      "surface_aliases": [
+        "protective effect",
+        "is protective",
+        "protect against",
+        "protects against"
+      ],
+      "cue_patterns": [
+        "\\bprotect(ive|s|ed|ion)?\\b"
+      ]
+    },
+    {
+      "id": "outperforms",
+      "label_en": "outperforms",
+      "label_zh": "优于",
+      "family": "comparative",
+      "subject_types": [
+        "method",
+        "model",
+        "intervention"
+      ],
+      "object_types": [
+        "method",
+        "model",
+        "intervention",
+        "baseline"
+      ],
+      "surface_aliases": [
+        "outperform",
+        "outperforms",
+        "superior to",
+        "better than"
+      ],
+      "cue_patterns": [
+        "\\boutperform(s|ed|ing)?\\b",
+        "\\bsuperior to\\b",
+        "\\bbetter than\\b"
+      ]
+    },
+    {
+      "id": "underperforms",
+      "label_en": "underperforms",
+      "label_zh": "劣于",
+      "family": "comparative",
+      "subject_types": [
+        "method",
+        "model",
+        "intervention"
+      ],
+      "object_types": [
+        "method",
+        "model",
+        "intervention",
+        "baseline"
+      ],
+      "surface_aliases": [
+        "underperform",
+        "inferior to",
+        "worse than"
+      ],
+      "cue_patterns": [
+        "\\bunderperform(s|ed|ing)?\\b",
+        "\\binferior to\\b",
+        "\\bworse than\\b"
+      ]
+    },
+    {
+      "id": "comparable_to",
+      "label_en": "is comparable to",
+      "label_zh": "与…相当",
+      "family": "comparative",
+      "subject_types": [
+        "method",
+        "model",
+        "intervention"
+      ],
+      "object_types": [
+        "method",
+        "model",
+        "intervention",
+        "baseline"
+      ],
+      "surface_aliases": [
+        "comparable to",
+        "similar to",
+        "on par with",
+        "equivalent to"
+      ],
+      "cue_patterns": [
+        "\\bcomparable to\\b",
+        "\\bsimilar to\\b",
+        "\\bon par with\\b",
+        "\\bequivalent to\\b"
+      ]
+    },
+    {
+      "id": "exceeds",
+      "label_en": "exceeds",
+      "label_zh": "超过",
+      "family": "comparative",
+      "subject_types": [
+        "value",
+        "metric"
+      ],
+      "object_types": [
+        "value",
+        "threshold"
+      ],
+      "surface_aliases": [
+        "exceed",
+        "exceeds",
+        "greater than",
+        "above"
+      ],
+      "cue_patterns": [
+        "\\bexceed(s|ed|ing)?\\b",
+        "\\bgreater than\\b",
+        "\\babove\\b"
+      ]
+    },
+    {
+      "id": "uses",
+      "label_en": "uses",
+      "label_zh": "使用",
+      "family": "methodological",
+      "subject_types": [
+        "method",
+        "model",
+        "study"
+      ],
+      "object_types": [
+        "dataset",
+        "method",
+        "model",
+        "chemical",
+        "material",
+        "tool"
+      ],
+      "surface_aliases": [
+        "use",
+        "uses",
+        "used",
+        "employ",
+        "leverage",
+        "based on"
+      ],
+      "cue_patterns": [
+        "\\buse(s|d|ing)?\\b",
+        "\\bemploy(s|ed|ing)?\\b",
+        "\\bleverag(e|es|ed|ing)\\b",
+        "\\bbased on\\b"
+      ]
+    },
+    {
+      "id": "applies",
+      "label_en": "applies",
+      "label_zh": "应用/采用",
+      "family": "methodological",
+      "subject_types": [
+        "method",
+        "study"
+      ],
+      "object_types": [
+        "method",
+        "model",
+        "dataset"
+      ],
+      "surface_aliases": [
+        "apply",
+        "applies",
+        "applied",
+        "adopt"
+      ],
+      "cue_patterns": [
+        "\\bappl(y|ies|ied)\\b",
+        "\\badopt(s|ed)?\\b"
+      ]
+    },
+    {
+      "id": "evaluates_on",
+      "label_en": "is evaluated on",
+      "label_zh": "在…上评估",
+      "family": "methodological",
+      "subject_types": [
+        "method",
+        "model"
+      ],
+      "object_types": [
+        "dataset",
+        "task",
+        "benchmark"
+      ],
+      "surface_aliases": [
+        "evaluated on",
+        "evaluate on",
+        "tested on",
+        "benchmarked on"
+      ],
+      "cue_patterns": [
+        "\\bevaluat(e|es|ed|ion)\\b[^.]{0,40}\\bon\\b",
+        "\\btest(s|ed)? on\\b",
+        "\\bbenchmark(s|ed)? on\\b",
+        "\\bevaluat(e|es|ed|ion)\\b"
+      ]
+    },
+    {
+      "id": "trains_on",
+      "label_en": "is trained on",
+      "label_zh": "在…上训练",
+      "family": "methodological",
+      "subject_types": [
+        "method",
+        "model"
+      ],
+      "object_types": [
+        "dataset",
+        "task"
+      ],
+      "surface_aliases": [
+        "trained on",
+        "train on",
+        "trained with"
+      ],
+      "cue_patterns": [
+        "\\btrain(s|ed|ing)? (on|with)\\b"
+      ]
+    },
+    {
+      "id": "measures",
+      "label_en": "measures",
+      "label_zh": "测量",
+      "family": "methodological",
+      "subject_types": [
+        "study",
+        "method",
+        "instrument"
+      ],
+      "object_types": [
+        "variable",
+        "outcome",
+        "metric"
+      ],
+      "surface_aliases": [
+        "measure",
+        "measures",
+        "measured",
+        "quantify"
+      ],
+      "cue_patterns": [
+        "\\bmeasur(e|es|ed|ement)\\b",
+        "\\bquantif(y|ies|ied)\\b"
+      ]
+    },
+    {
+      "id": "computes",
+      "label_en": "computes",
+      "label_zh": "计算",
+      "family": "methodological",
+      "subject_types": [
+        "study",
+        "method"
+      ],
+      "object_types": [
+        "metric",
+        "value"
+      ],
+      "surface_aliases": [
+        "compute",
+        "computes",
+        "calculated",
+        "estimates"
+      ],
+      "cue_patterns": [
+        "\\bcomput(e|es|ed|ation)\\b",
+        "\\bcalculat(e|es|ed|ion)\\b",
+        "\\bestimat(e|es|ed)\\b"
+      ]
+    },
+    {
+      "id": "reports",
+      "label_en": "reports",
+      "label_zh": "报告",
+      "family": "methodological",
+      "subject_types": [
+        "study",
+        "publication",
+        "author"
+      ],
+      "object_types": [
+        "value",
+        "outcome",
+        "metric",
+        "finding"
+      ],
+      "surface_aliases": [
+        "report",
+        "reports",
+        "reported",
+        "present"
+      ],
+      "cue_patterns": [
+        "\\breport(s|ed|ing)?\\b",
+        "\\bpresent(s|ed)?\\b"
+      ]
+    },
+    {
+      "id": "proposes",
+      "label_en": "proposes",
+      "label_zh": "提出",
+      "family": "methodological",
+      "subject_types": [
+        "publication",
+        "author",
+        "study",
+        "method"
+      ],
+      "object_types": [
+        "method",
+        "model",
+        "framework",
+        "hypothesis"
+      ],
+      "surface_aliases": [
+        "propose",
+        "proposes",
+        "present a",
+        "introduce"
+      ],
+      "cue_patterns": [
+        "\\bpropos(e|es|ed|al)\\b",
+        "\\bintroduc(e|es|ed)\\b",
+        "\\bpresent (a|an)\\b"
+      ]
+    },
+    {
+      "id": "achieves",
+      "label_en": "achieves",
+      "label_zh": "达到",
+      "family": "methodological",
+      "subject_types": [
+        "method",
+        "model"
+      ],
+      "object_types": [
+        "metric",
+        "value",
+        "result"
+      ],
+      "surface_aliases": [
+        "achieve",
+        "achieves",
+        "attains",
+        "reaches"
+      ],
+      "cue_patterns": [
+        "\\bachiev(e|es|ed|ement)\\b",
+        "\\battain(s|ed)?\\b",
+        "\\breach(es|ed)?\\b",
+        "\\bwon\\b",
+        "\\bwin(s|ning)?\\b"
+      ]
+    },
+    {
+      "id": "extends",
+      "label_en": "extends",
+      "label_zh": "扩展",
+      "family": "methodological",
+      "subject_types": [
+        "method",
+        "model",
+        "work"
+      ],
+      "object_types": [
+        "method",
+        "model",
+        "framework"
+      ],
+      "surface_aliases": [
+        "extend",
+        "extends",
+        "builds on",
+        "build upon"
+      ],
+      "cue_patterns": [
+        "\\bextend(s|ed|ing|ension)?\\b",
+        "\\bbuild(s|ed)? (up)?on\\b"
+      ]
+    },
+    {
+      "id": "derives_from",
+      "label_en": "is derived from",
+      "label_zh": "来自/源自",
+      "family": "methodological",
+      "subject_types": [
+        "method",
+        "value",
+        "dataset",
+        "model"
+      ],
+      "object_types": [
+        "method",
+        "dataset",
+        "source",
+        "theory"
+      ],
+      "surface_aliases": [
+        "derived from",
+        "derives from",
+        "based on",
+        "adapted from"
+      ],
+      "cue_patterns": [
+        "\\bderiv(e|es|ed|ation)\\b",
+        "\\badapt(s|ed)? from\\b"
+      ]
+    },
+    {
+      "id": "requires",
+      "label_en": "requires",
+      "label_zh": "需要",
+      "family": "methodological",
+      "subject_types": [
+        "method",
+        "model",
+        "task"
+      ],
+      "object_types": [
+        "resource",
+        "assumption",
+        "condition",
+        "value"
+      ],
+      "surface_aliases": [
+        "require",
+        "requires",
+        "need",
+        "depends on"
+      ],
+      "cue_patterns": [
+        "\\brequir(e|es|ed|ement)\\b",
+        "\\bneed(s|ed)?\\b",
+        "\\bdepend(s|ed)? on\\b"
+      ]
+    },
+    {
+      "id": "defines",
+      "label_en": "defines",
+      "label_zh": "定义",
+      "family": "document",
+      "subject_types": [
+        "publication",
+        "author",
+        "study",
+        "standard"
+      ],
+      "object_types": [
+        "concept",
+        "metric",
+        "term",
+        "category"
+      ],
+      "surface_aliases": [
+        "define",
+        "defines",
+        "defined as",
+        "refers to"
+      ],
+      "cue_patterns": [
+        "\\bdefin(e|es|ed|ition)\\b",
+        "\\brefer(s|red)? to\\b",
+        "\\bwe call\\b"
+      ]
+    },
+    {
+      "id": "states",
+      "label_en": "states",
+      "label_zh": "陈述",
+      "family": "document",
+      "subject_types": [
+        "publication",
+        "author"
+      ],
+      "object_types": [
+        "claim",
+        "finding",
+        "hypothesis"
+      ],
+      "surface_aliases": [
+        "state",
+        "states",
+        "write",
+        "argue",
+        "conclude"
+      ],
+      "cue_patterns": [
+        "\\bstat(e|es|ed|ement)\\b",
+        "\\bargu(e|es|ed)\\b",
+        "\\bconclud(e|es|ed|sion)\\b",
+        "\\bwe (show|find|report)\\b"
+      ]
+    },
+    {
+      "id": "recommends",
+      "label_en": "recommends",
+      "label_zh": "建议",
+      "family": "document",
+      "subject_types": [
+        "publication",
+        "author",
+        "study",
+        "guideline"
+      ],
+      "object_types": [
+        "practice",
+        "intervention",
+        "policy"
+      ],
+      "surface_aliases": [
+        "recommend",
+        "recommends",
+        "suggest",
+        "should"
+      ],
+      "cue_patterns": [
+        "\\brecommend(s|ed|ation)?\\b",
+        "\\bsuggest(s|ed)?\\b",
+        "\\bshould\\b"
+      ]
+    },
+    {
+      "id": "assumes",
+      "label_en": "assumes",
+      "label_zh": "假设",
+      "family": "document",
+      "subject_types": [
+        "study",
+        "method",
+        "model"
+      ],
+      "object_types": [
+        "assumption",
+        "condition"
+      ],
+      "surface_aliases": [
+        "assume",
+        "assumes",
+        "postulate"
+      ],
+      "cue_patterns": [
+        "\\bassum(e|es|ed|ption)\\b",
+        "\\bpostulat(e|es|ed)\\b"
+      ]
+    },
+    {
+      "id": "part_of",
+      "label_en": "is part of",
+      "label_zh": "属于",
+      "family": "structural",
+      "subject_types": [
+        "concept",
+        "disease",
+        "method",
+        "material"
+      ],
+      "object_types": [
+        "category",
+        "concept",
+        "group"
+      ],
+      "surface_aliases": [
+        "part of",
+        "belongs to",
+        "subset of",
+        "component of"
+      ],
+      "cue_patterns": [
+        "\\bpart of\\b",
+        "\\bbelong(s|ed)? to\\b",
+        "\\bsubset of\\b",
+        "\\bcomponent of\\b"
+      ]
+    },
+    {
+      "id": "instance_of",
+      "label_en": "is an instance of",
+      "label_zh": "是…的实例",
+      "family": "structural",
+      "subject_types": [
+        "model",
+        "dataset",
+        "method",
+        "material"
+      ],
+      "object_types": [
+        "category",
+        "class"
+      ],
+      "surface_aliases": [
+        "instance of",
+        "type of",
+        "kind of",
+        "a form of"
+      ],
+      "cue_patterns": [
+        "\\b(instance|type|kind|form) of\\b"
+      ]
+    },
+    {
+      "id": "authored_by",
+      "label_en": "is authored by",
+      "label_zh": "作者为",
+      "family": "attribution",
+      "subject_types": [
+        "publication"
+      ],
+      "object_types": [
+        "author"
+      ],
+      "surface_aliases": [
+        "authored by",
+        "written by",
+        "by"
+      ],
+      "cue_patterns": [
+        "\\bauthored by\\b",
+        "\\bwritten by\\b"
+      ]
+    },
+    {
+      "id": "published_in",
+      "label_en": "is published in",
+      "label_zh": "发表于",
+      "family": "attribution",
+      "subject_types": [
+        "publication"
+      ],
+      "object_types": [
+        "publication",
+        "venue"
+      ],
+      "surface_aliases": [
+        "published in",
+        "appeared in"
+      ],
+      "cue_patterns": [
+        "\\bpublished in\\b",
+        "\\bappear(s|ed)? in\\b"
+      ]
+    },
+    {
+      "id": "funded_by",
+      "label_en": "is funded by",
+      "label_zh": "资助方为",
+      "family": "attribution",
+      "subject_types": [
+        "study",
+        "publication"
+      ],
+      "object_types": [
+        "institution",
+        "funder"
+      ],
+      "surface_aliases": [
+        "funded by",
+        "supported by",
+        "grant from"
+      ],
+      "cue_patterns": [
+        "\\bfund(s|ed) by\\b",
+        "\\bsupport(s|ed) by\\b",
+        "\\bgrant\\b"
+      ]
+    },
+    {
+      "id": "enables",
+      "label_en": "enables",
+      "label_zh": "使能/允许",
+      "family": "causal",
+      "direction": "positive",
+      "subject_types": [
+        "method",
+        "intervention",
+        "model",
+        "material",
+        "condition",
+        "dataset"
+      ],
+      "object_types": [
+        "method",
+        "task",
+        "outcome",
+        "metric",
+        "value"
+      ],
+      "surface_aliases": [
+        "enable",
+        "enables",
+        "allow",
+        "permits",
+        "makes possible"
+      ],
+      "cue_patterns": [
+        "\\benabl(e|es|ed|ing)\\b",
+        "\\ballow(s|ed)?\\b",
+        "\\bpermit(s|ted)?\\b",
+        "\\bmakes? possible\\b"
+      ]
+    },
+    {
+      "id": "inhibits",
+      "label_en": "inhibits",
+      "label_zh": "抑制",
+      "family": "causal",
+      "direction": "negative",
+      "subject_types": [
+        "chemical",
+        "intervention",
+        "exposure",
+        "biological_process",
+        "material"
+      ],
+      "object_types": [
+        "biological_process",
+        "outcome",
+        "metric",
+        "value"
+      ],
+      "surface_aliases": [
+        "inhibit",
+        "inhibits",
+        "inhibition",
+        "blocks"
+      ],
+      "cue_patterns": [
+        "\\binhibit(s|ed|ing|ion)?\\b",
+        "\\bblock(s|ed|ing)?\\b"
+      ]
+    },
+    {
+      "id": "upregulates",
+      "label_en": "upregulates",
+      "label_zh": "上调",
+      "family": "causal",
+      "direction": "positive",
+      "subject_types": [
+        "chemical",
+        "intervention",
+        "exposure",
+        "biological_process"
+      ],
+      "object_types": [
+        "biological_process",
+        "metric",
+        "value"
+      ],
+      "surface_aliases": [
+        "upregulate",
+        "upregulates",
+        "upregulation",
+        "up-regulates"
+      ],
+      "cue_patterns": [
+        "\\bup[- ]?regulat(e|es|ed|ion)?\\b",
+        "\\bincreas\\w* expression\\b"
+      ]
+    },
+    {
+      "id": "downregulates",
+      "label_en": "downregulates",
+      "label_zh": "下调",
+      "family": "causal",
+      "direction": "negative",
+      "subject_types": [
+        "chemical",
+        "intervention",
+        "exposure",
+        "biological_process"
+      ],
+      "object_types": [
+        "biological_process",
+        "metric",
+        "value"
+      ],
+      "surface_aliases": [
+        "downregulate",
+        "downregulates",
+        "downregulation",
+        "down-regulates"
+      ],
+      "cue_patterns": [
+        "\\bdown[- ]?regulat(e|es|ed|ion)?\\b",
+        "\\bdecreas\\w* expression\\b"
+      ]
+    },
+    {
+      "id": "activates",
+      "label_en": "activates",
+      "label_zh": "激活",
+      "family": "causal",
+      "direction": "positive",
+      "subject_types": [
+        "chemical",
+        "intervention",
+        "exposure",
+        "biological_process"
+      ],
+      "object_types": [
+        "biological_process",
+        "outcome",
+        "value"
+      ],
+      "surface_aliases": [
+        "activate",
+        "activates",
+        "activation",
+        "induces"
+      ],
+      "cue_patterns": [
+        "\\bactivat(e|es|ed|ion)\\b",
+        "\\binduc(e|es|ed|tion)\\b"
+      ]
+    },
+    {
+      "id": "suppresses",
+      "label_en": "suppresses",
+      "label_zh": "压制/减轻",
+      "family": "causal",
+      "direction": "negative",
+      "subject_types": [
+        "chemical",
+        "intervention",
+        "exposure",
+        "biological_process",
+        "model"
+      ],
+      "object_types": [
+        "biological_process",
+        "outcome",
+        "metric",
+        "value"
+      ],
+      "surface_aliases": [
+        "suppress",
+        "suppresses",
+        "suppression",
+        "attenuates"
+      ],
+      "cue_patterns": [
+        "\\bsuppress(es|ed|ing|ion)?\\b",
+        "\\battenuat(e|es|ed|ion)?\\b"
+      ]
+    },
+    {
+      "id": "binds_to",
+      "label_en": "binds to",
+      "label_zh": "与…结合",
+      "family": "association",
+      "direction": "unspecified",
+      "subject_types": [
+        "chemical",
+        "material",
+        "model",
+        "biological_process"
+      ],
+      "object_types": [
+        "chemical",
+        "material",
+        "biological_process"
+      ],
+      "surface_aliases": [
+        "binds to",
+        "binding",
+        "complexes with",
+        "interacts with"
+      ],
+      "cue_patterns": [
+        "\\bbind(s|ing)?\\b",
+        "\\bbinding\\b",
+        "\\bcomplex(es|ed)? with\\b",
+        "\\binteract(s|ed|ion)? with\\b"
+      ]
+    }
+  ]
+}

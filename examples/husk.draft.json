@@ -1,0 +1,155 @@
+{
+  "case_id": "selftest-husk-2017",
+  "task": "Extract atomic, evidence-bound assertions about physical activity and mortality from the paper.",
+  "assertions": [
+    {
+      "assertion_id": "A-0001",
+      "subject": {"name": "physical activity", "surface": "PA", "type": "exposure"},
+      "predicate": {
+        "canonical": "associated_with",
+        "surface": "was associated with",
+        "direction": "negative",
+        "claim_strength": "associational"
+      },
+      "object": {"name": "all-cause mortality", "surface": "all-cause mortality", "type": "outcome"},
+      "qualifiers": {
+        "population": "older age group (baseline 70-74 y)",
+        "condition": "crude models",
+        "effect_size": {
+          "measure": "HR",
+          "value": 0.75,
+          "ci_low": 0.67,
+          "ci_high": 0.84,
+          "comparison": "low intensity, short duration PA",
+          "raw_text": "HR 0.75 (95% CI 0.67-0.84)"
+        }
+      },
+      "evidence": {
+        "quote": "PA was associated with lower all-cause mortality in both older (HR 0.75 (95% CI 0.67-0.84)) and younger individuals (HR 0.82 (95% CI 0.72-0.92))",
+        "role": "direct_support",
+        "supports": [
+          {"kind": "qualifier_span", "quote": "older (HR 0.75 (95% CI 0.67-0.84))"}
+        ]
+      },
+      "split": {"index": 1, "n": 2, "rule": "parallel_list"}
+    },
+    {
+      "assertion_id": "A-0002",
+      "subject": {"name": "physical activity", "surface": "PA", "type": "exposure"},
+      "predicate": {
+        "canonical": "associated_with",
+        "surface": "was associated with",
+        "direction": "negative",
+        "claim_strength": "associational"
+      },
+      "object": {"name": "all-cause mortality", "surface": "all-cause mortality", "type": "outcome"},
+      "qualifiers": {
+        "population": "younger age group (baseline 40-49 y)",
+        "effect_size": {
+          "measure": "HR",
+          "value": 0.82,
+          "ci_low": 0.72,
+          "ci_high": 0.92,
+          "comparison": "low intensity, short duration PA",
+          "raw_text": "HR 0.82 (95% CI 0.72-0.92)"
+        }
+      },
+      "evidence": {
+        "quote": "PA was associated with lower all-cause mortality in both older (HR 0.75 (95% CI 0.67-0.84)) and younger individuals (HR 0.82 (95% CI 0.72-0.92))",
+        "role": "direct_support",
+        "supports": [
+          {"kind": "qualifier_span", "quote": "younger individuals (HR 0.82 (95% CI 0.72-0.92))"}
+        ]
+      },
+      "split": {"index": 2, "n": 2, "rule": "parallel_list"}
+    },
+    {
+      "assertion_id": "A-0003",
+      "subject": {"name": "physical activity", "surface": "PA", "type": "exposure"},
+      "predicate": {
+        "canonical": "protects_against",
+        "surface": "protective effect",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {"name": "cardiovascular mortality", "surface": "cardiovascular", "type": "outcome"},
+      "qualifiers": {
+        "population": "both age groups together",
+        "adjustment": ["smoking", "education", "somatic diagnoses", "mental health"],
+        "effect_size": {
+          "measure": "HR",
+          "value": 0.78,
+          "ci_low": 0.66,
+          "ci_high": 0.92,
+          "raw_text": "HR 0.78 (95% CI 0.66-0.92)"
+        }
+      },
+      "evidence": {
+        "quote": "a separate protective effect of PA remained in fully adjusted models for cardiovascular (HR 0.78 (95% CI 0.66-0.92))",
+        "role": "direct_support",
+        "bbox": [190, 655, 578, 687],
+        "page": 1
+      }
+    },
+    {
+      "assertion_id": "A-0004",
+      "subject": {"name": "physical activity", "surface": "physical activity", "type": "exposure"},
+      "predicate": {
+        "canonical": "protects_against",
+        "surface": "protective effect",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {"name": "all-cause mortality", "surface": "mortality", "type": "outcome"},
+      "qualifiers": {"adjustment": ["smoking"]},
+      "evidence": {
+        "quote": "the protective effect of physical activity is valid also after taking smoking into account",
+        "role": "indirect_inference",
+        "inference_note": "The clause omits the outcome noun; it is the mortality endpoint stated explicitly in the Abstract Results.",
+        "supports": [
+          {
+            "kind": "premise_span",
+            "quote": "PA was associated with lower all-cause mortality in both older (HR 0.75 (95% CI 0.67-0.84)) and younger individuals (HR 0.82 (95% CI 0.72-0.92))"
+          }
+        ]
+      },
+      "split": {"index": 2, "n": 2, "rule": "parallel_list"}
+    },
+    {
+      "assertion_id": "A-0005",
+      "subject": {"name": "physical activity", "surface": "physical activity", "type": "exposure"},
+      "predicate": {
+        "canonical": "improves",
+        "surface": "is beneficial",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {"name": "health outcomes in older individuals", "surface": "older individuals", "type": "outcome"},
+      "qualifiers": {"population": "older individuals"},
+      "evidence": {
+        "quote": "physical activity is beneficial also among older individuals",
+        "page": 14,
+        "role": "indirect_inference",
+        "inference_note": "The outcome is generic ('beneficial'); the paper's quantified older-group outcome is all-cause mortality (HR 0.74, 95%CI 0.66-0.83) in the Abstract.",
+        "supports": [
+          {
+            "kind": "premise_span",
+            "quote": "as well as all-cause mortality in the older age group (HR 0.74, 95%CI 0.66-0.83)"
+          }
+        ]
+      },
+      "split": {"index": 3, "n": 2, "rule": "parallel_list"}
+    }
+  ],
+  "unresolved": [
+    {
+      "reason": "OBJECT_NOT_GROUNDED",
+      "quote": "a moderate increase in physical activity can be beneficial",
+      "explanation": "The clause names no outcome: 'beneficial' is not tied to any measurable health endpoint in the sentence, so the object would have to be invented. Kept unresolved instead.",
+      "suggested_actions": [
+        "attach the quantified endpoint from the Results section as an explicit premise",
+        "leave as an appraisal sentence rather than a factual assertion"
+      ]
+    }
+  ]
+}

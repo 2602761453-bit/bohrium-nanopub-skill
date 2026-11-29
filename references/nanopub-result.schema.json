@@ -1,0 +1,1059 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bohrium.example/nanopub/1.0/nanopub-result.schema.json",
+  "title": "Nanopublication assertion extraction result",
+  "description": "Output contract for the nanopub-assertion-extractor skill. Every assertion is atomic, uses a controlled predicate, and carries evidence whose quote and bbox were re-verified against the source PDF.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "status",
+    "paper",
+    "assertions",
+    "unresolved",
+    "summary",
+    "run"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "nanopub-result/1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "partial",
+        "failed",
+        "refused"
+      ]
+    },
+    "status_reason": {
+      "type": "string"
+    },
+    "paper": {
+      "$ref": "#/$defs/paper"
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "instruction": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "object"
+        },
+        "language": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assertion"
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unresolved"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "quality": {
+      "$ref": "#/$defs/quality"
+    },
+    "run": {
+      "$ref": "#/$defs/run"
+    },
+    "output_contract": {
+      "type": "object",
+      "description": "Verbatim copy of the case's output_contract (or platform-required keys) mirrored into the result."
+    }
+  },
+  "$defs": {
+    "entity_type": {
+      "enum": [
+        "population",
+        "exposure",
+        "intervention",
+        "outcome",
+        "disease",
+        "biological_process",
+        "chemical",
+        "material",
+        "model",
+        "method",
+        "dataset",
+        "metric",
+        "task",
+        "author",
+        "institution",
+        "publication",
+        "location",
+        "time_period",
+        "condition",
+        "value",
+        "association",
+        "assumption",
+        "baseline",
+        "benchmark",
+        "category",
+        "claim",
+        "class",
+        "concept",
+        "finding",
+        "framework",
+        "funder",
+        "group",
+        "guideline",
+        "hypothesis",
+        "instrument",
+        "policy",
+        "practice",
+        "resource",
+        "result",
+        "source",
+        "standard",
+        "state",
+        "study",
+        "term",
+        "theory",
+        "threshold",
+        "tool",
+        "variable",
+        "variance",
+        "venue",
+        "work"
+      ]
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surface": {
+          "type": "string",
+          "description": "Exact surface form as printed in the paper."
+        },
+        "type": {
+          "$ref": "#/$defs/entity_type"
+        },
+        "identifier": {
+          "type": "string",
+          "description": "External identifier if the paper states one (DOI, MeSH, CID, ...)."
+        },
+        "normalized": {
+          "type": "string",
+          "description": "Lower-cased, hyphen-free normal form used for de-duplication."
+        }
+      }
+    },
+    "predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical",
+        "direction",
+        "claim_strength"
+      ],
+      "properties": {
+        "canonical": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "surface": {
+          "type": "string",
+          "description": "Verbatim relation phrase from the paper, e.g. 'was associated with'."
+        },
+        "family": {
+          "enum": [
+            "causal",
+            "association",
+            "comparative",
+            "methodological",
+            "document",
+            "structural",
+            "attribution"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "positive",
+            "negative",
+            "none",
+            "unspecified"
+          ]
+        },
+        "claim_strength": {
+          "enum": [
+            "causal",
+            "associational",
+            "descriptive",
+            "methodological",
+            "normative"
+          ]
+        }
+      }
+    },
+    "effect_size": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "measure": {
+          "type": "string",
+          "description": "HR, OR, RR, beta, mean difference, accuracy, error rate, ..."
+        },
+        "value": {
+          "type": "number"
+        },
+        "ci_low": {
+          "type": "number"
+        },
+        "ci_high": {
+          "type": "number"
+        },
+        "p_value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "comparison": {
+          "type": "string",
+          "description": "Reference group, e.g. 'low intensity, short duration PA'."
+        },
+        "raw_text": {
+          "type": "string",
+          "description": "Exact printed form, e.g. 'HR 0.75 (95% CI 0.67-0.84)'."
+        }
+      }
+    },
+    "qualifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "population": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string",
+          "description": "Limiting condition, e.g. 'in fully adjusted models', 'among older individuals'."
+        },
+        "comparator": {
+          "type": "string"
+        },
+        "dose": {
+          "type": "string"
+        },
+        "time_window": {
+          "type": "string"
+        },
+        "effect_size": {
+          "$ref": "#/$defs/effect_size"
+        },
+        "adjustment": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "setting": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quote_found",
+        "page_confirmed",
+        "bbox_verified",
+        "checks"
+      ],
+      "properties": {
+        "quote_found": {
+          "type": "boolean"
+        },
+        "page_confirmed": {
+          "type": "boolean"
+        },
+        "bbox_verified": {
+          "type": "boolean"
+        },
+        "bbox_iou": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "quote_char_span": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Normalised character offsets [start, end) of the quote inside the page text."
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "ok"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "ok": {
+                "type": "boolean"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "auto_fix": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page",
+        "bbox",
+        "quote",
+        "quote_sha256",
+        "source_id",
+        "role",
+        "verification"
+      ],
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "[x0, y0, x1, y1] in PDF points, origin top-left, recomputed by the verifier from the matched characters."
+        },
+        "bbox_claims": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "description": "Model-claimed bbox before verification, kept for audit."
+        },
+        "page_size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sentence_id": {
+          "type": "string"
+        },
+        "paragraph_id": {
+          "type": "string"
+        },
+        "block_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "direct_support",
+            "indirect_inference"
+          ]
+        },
+        "inference_note": {
+          "type": "string",
+          "description": "Required when role=indirect_inference: which explicit premise the inference relies on."
+        },
+        "mode": {
+          "enum": [
+            "contiguous",
+            "distributed"
+          ],
+          "description": "distributed = the supporting material is the shared sentence frame plus separately verified support spans."
+        },
+        "supports": {
+          "type": "array",
+          "description": "Additional independently verified spans (population/condition/effect size). Each is located in the PDF the same way as the primary quote.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "span_id",
+              "kind",
+              "quote",
+              "page",
+              "bbox",
+              "verification"
+            ],
+            "properties": {
+              "span_id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "subject_span",
+                  "object_span",
+                  "predicate_frame",
+                  "qualifier_span",
+                  "effect_size",
+                  "condition_span",
+                  "premise_span"
+                ]
+              },
+              "quote": {
+                "type": "string"
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "bbox": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "verification": {
+                "$ref": "#/$defs/verification"
+              }
+            }
+          }
+        },
+        "minimal": {
+          "type": "boolean",
+          "description": "True when the quote is the minimal clause that supports the assertion."
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "paper_title",
+        "authors",
+        "year",
+        "pdf_sha256"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "paper_title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1800,
+          "maximum": 2200
+        },
+        "venue": {
+          "type": "string"
+        },
+        "doi": {
+          "type": "string"
+        },
+        "arxiv_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "pdf_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "section": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sentence_id",
+        "paragraph_id"
+      ],
+      "properties": {
+        "sentence_id": {
+          "type": "string"
+        },
+        "paragraph_id": {
+          "type": "string"
+        },
+        "split_of": {
+          "type": "string",
+          "description": "source sentence id when the assertion is one of several claims split from a compound sentence."
+        },
+        "split_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_splits": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "split_rule": {
+          "enum": [
+            "coordinated_clause",
+            "contrast_clause",
+            "parallel_list",
+            "conditional_clause",
+            "independent_sentence"
+          ]
+        },
+        "source_sentence": {
+          "type": "string",
+          "description": "Verbatim source sentence (for audit; not evidence)."
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "basis"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "method": {
+          "const": "deterministic_checks"
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "severity",
+        "detail"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warn",
+            "error"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "auto_fix": {
+          "type": "string"
+        }
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assertion_id",
+        "subject",
+        "predicate",
+        "object",
+        "evidence",
+        "source",
+        "provenance",
+        "confidence",
+        "status",
+        "issues"
+      ],
+      "properties": {
+        "assertion_id": {
+          "type": "string",
+          "pattern": "^A-[0-9]{4,}$"
+        },
+        "subject": {
+          "$ref": "#/$defs/entity"
+        },
+        "predicate": {
+          "$ref": "#/$defs/predicate"
+        },
+        "object": {
+          "$ref": "#/$defs/entity"
+        },
+        "qualifiers": {
+          "$ref": "#/$defs/qualifiers"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "partially_supported",
+            "unresolved",
+            "rejected"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "related_assertions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "reason",
+        "explanation",
+        "suggested_actions"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^U-[0-9]{4,}$"
+        },
+        "reason": {
+          "enum": [
+            "QUOTE_NOT_FOUND",
+            "QUOTE_TOO_SHORT",
+            "QUOTE_TOO_BROAD",
+            "PAGE_MISMATCH",
+            "BBOX_MISMATCH",
+            "PREDICATE_NOT_IN_VOCAB",
+            "PREDICATE_NOT_SUPPORTED_BY_QUOTE",
+            "SUBJECT_NOT_GROUNDED",
+            "OBJECT_NOT_GROUNDED",
+            "MULTI_PREDICATE",
+            "NOT_ATOMIC_COMPOUND",
+            "CONDITIONAL_AMBIGUOUS",
+            "PRONOUN_SUBJECT",
+            "ELLIPTICAL_CLAUSE",
+            "NEGATION_AMBIGUOUS",
+            "EVIDENCE_IN_TABLE_ONLY",
+            "EVIDENCE_CROSS_PAGE",
+            "EVIDENCE_CONFLICT",
+            "EFFECT_SIZE_UNPARSEABLE",
+            "CAUSAL_OVERREACH",
+            "SCANNED_NO_TEXT_LAYER",
+            "OCR_REQUIRED",
+            "SOURCE_METADATA_MISSING",
+            "NO_ASSERTION_IN_MATERIAL",
+            "MISSING_PREMISE",
+            "QUOTE_OUTSIDE_SENTENCE",
+            "AMBIGUOUS_QUOTE",
+            "NO_TEXT_LAYER"
+          ]
+        },
+        "sentence_id": {
+          "type": "string"
+        },
+        "paragraph_id": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "suggested_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "raw_text": {
+          "type": "string",
+          "description": "The sentence or paragraph that could not be resolved, verbatim."
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "authors",
+        "year",
+        "pdf_sha256",
+        "pdf_pages"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1800,
+          "maximum": 2200
+        },
+        "venue": {
+          "type": "string"
+        },
+        "doi": {
+          "type": "string"
+        },
+        "arxiv_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "pdf_path": {
+          "type": "string"
+        },
+        "pdf_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "pdf_pages": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "language": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_assertions",
+        "by_status",
+        "n_unresolved",
+        "coverage"
+      ],
+      "properties": {
+        "n_assertions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "verified": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "partially_supported": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unresolved": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rejected": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "n_unresolved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compound": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sentences_detected": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sentences_split": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "assertions_from_splits": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unsplit_sentence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pages_total",
+            "pages_scanned"
+          ],
+          "properties": {
+            "pages_total": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "pages_scanned": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "sections": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sentences_scanned": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_pass_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "predicate_vocab_violations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "atomicity_violations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_clusters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill",
+        "started_at",
+        "duration_seconds",
+        "commands"
+      ],
+      "properties": {
+        "skill": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          }
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tool_versions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "python": {
+              "type": "string"
+            },
+            "pymupdf": {
+              "type": "string"
+            }
+          }
+        },
+        "params": {
+          "type": "object"
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "selftest-husk-2017",
+  "pdf": "../../papers/husk-pa-mortality.pdf",
+  "task": "Extract atomic, evidence-bound assertions about physical activity and mortality from the paper.",
+  "paper": {
+    "title": "Physical activity is independently associated with reduced mortality: 15-years follow-up of the Hordaland Health Study (HUSK)",
+    "authors": [
+      "Øyvind Kopperstad",
+      "Jens Christoffer Skogen",
+      "Børge Sivertsen",
+      "Grethe S. Tell",
+      "Solbjørg Makalani Myrtveit Sæther"
+    ],
+    "year": 2017,
+    "venue": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0172932"
+  },
+  "output_contract": {
+    "case_id": "string",
+    "status": "success|partial|failed|refused",
+    "assertions": "array: subject, predicate, object, evidence{page,bbox,quote}, source",
+    "unresolved": "array: reason, explanation, suggested_actions",
+    "paper": "object",
+    "summary": "object"
+  }
+}

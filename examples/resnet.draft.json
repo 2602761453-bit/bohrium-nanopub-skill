@@ -1,0 +1,79 @@
+{
+  "case_id": "selftest-resnet-2016",
+  "task": "Extract atomic, evidence-bound assertions about residual learning and its results.",
+  "assertions": [
+    {
+      "assertion_id": "A-0001",
+      "subject": {"name": "residual networks", "surface": "residual networks", "type": "model"},
+      "predicate": {
+        "canonical": "improves",
+        "surface": "are easier to optimize",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {"name": "optimization ease", "surface": "easier to optimize", "type": "metric"},
+      "evidence": {
+        "quote": "these residual networks are easier to optimize",
+        "role": "direct_support"
+      },
+      "split": {"index": 1, "n": 2, "rule": "coordinated_clause"}
+    },
+    {
+      "assertion_id": "A-0002",
+      "subject": {"name": "residual networks", "surface": "residual networks", "type": "model"},
+      "predicate": {
+        "canonical": "improves",
+        "surface": "can gain accuracy",
+        "direction": "positive",
+        "claim_strength": "associational"
+      },
+      "object": {"name": "accuracy", "surface": "accuracy", "type": "metric"},
+      "qualifiers": {"condition": "considerably increased depth"},
+      "evidence": {
+        "quote": "can gain accuracy from considerably increased depth",
+        "role": "direct_support"
+      },
+      "split": {"index": 2, "n": 2, "rule": "coordinated_clause"}
+    },
+    {
+      "assertion_id": "A-0003",
+      "subject": {"name": "ensemble of residual nets", "surface": "ensemble of these residual nets", "type": "model"},
+      "predicate": {
+        "canonical": "achieves",
+        "surface": "achieves",
+        "direction": "positive",
+        "claim_strength": "descriptive"
+      },
+      "object": {"name": "ImageNet test error", "surface": "error", "type": "metric"},
+      "qualifiers": {
+        "dataset": "ImageNet test set",
+        "metric": "classification error",
+        "effect_size": {"measure": "error", "value": 3.57, "unit": "%", "raw_text": "3.57% error"}
+      },
+      "evidence": {
+        "quote": "An ensemble of these residual nets achieves 3.57% error on the ImageNet test set",
+        "role": "direct_support"
+      }
+    },
+    {
+      "assertion_id": "A-0004",
+      "subject": {"name": "extremely deep representations", "surface": "extremely deep representations", "type": "model"},
+      "predicate": {
+        "canonical": "causes",
+        "surface": "solely due to",
+        "direction": "positive",
+        "claim_strength": "causal"
+      },
+      "object": {"name": "28% relative improvement on COCO object detection", "surface": "28% relative improvement", "type": "metric"},
+      "qualifiers": {
+        "dataset": "COCO object detection dataset",
+        "effect_size": {"measure": "relative improvement", "value": 28, "unit": "%", "raw_text": "28% relative improvement"}
+      },
+      "evidence": {
+        "quote": "Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset",
+        "role": "direct_support"
+      }
+    }
+  ],
+  "unresolved": []
+}
